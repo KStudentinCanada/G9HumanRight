@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Human Rights in Canadian History</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">Human Rights Canada</div>
+
+    <div class="nav-links">
+      <a href="#timeline" onclick="swipeToSection(event, 'timeline')">Timeline</a>
+      <a href="#intro" onclick="swipeToSection(event, 'intro')">Briefing</a>
+      <a href="#sources" onclick="swipeToSection(event, 'sources')">Sources</a>
+    </div>
+
+    <div class="nav-actions">
+      <button onclick="scrollToTop()">Top</button>
+      <button onclick="toggleMode()">Mode</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Human Rights in Canada</h1>
+      <p>An Interactive Historical Archive</p>
+
+      <button onclick="swipeToSection(event, 'timeline')">
+        Start
+      </button>
+    </div>
+
+    <div class="hero-overlay"></div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="intro" id="intro">
+    <h2>The Story of Rights</h2>
+
+    <p>
+      Explore key moments of progress and injustice in Canadian history.
+      Open historical case files to investigate how rights evolved over time.
+    </p>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline" class="timeline-section">
+
+    <h2 class="section-title">Interactive Timeline</h2>
+
+    <div class="timeline">
+
+      <!-- GOOD 1 -->
+      <div class="timeline-item left"
+      onclick="openPopup(
+      'Women’s Right to Vote',
+      '1918',
+      'Female citizens aged 21 and over became eligible to vote in federal elections in Canada.',
+      'This event expanded democracy and represented a major step toward gender equality in Canada.',
+      'images/WomenVote.jpg',
+      'GOOD'
+      )">
+
+        <div class="card good">
+          <span class="year">1918</span>
+          <h3>Women’s Right to Vote</h3>
+          <p>Click to explore</p>
+        </div>
+
+      </div>
+
+      <!-- BAD 1 -->
+      <div class="timeline-item right"
+      onclick="openPopup(
+      'First Nations Residential Schools',
+      '1880 ~ 1990',
+      'Indigenous children were taken from families and forced into schools. They were punished for speaking their languages or practicing traditions. Many suffered physical, emotional, and sexual abuse.',
+      'Residential schools caused lasting trauma for Indigenous communities and violated fundamental human rights.',
+      'images/ResidentialSchool.jpg',
+      'BAD'
+      )">
+
+        <div class="card bad">
+          <span class="year">1880–1990</span>
+          <h3>First Nations Residential Schools</h3>
+          <p>Click to explore</p>
+        </div>
+
+      </div>
+
+      <!-- GOOD 2 -->
+      <div class="timeline-item left"
+      onclick="openPopup(
+      'United Nations and Canada',
+      '1945',
+      'World War II ended and the United Nations was founded. Canada became one of the original members.',
+      'Canada joining the UN showed commitment toward peace, cooperation, and global human rights.',
+      'images/UN.jpg',
+      'GOOD'
+      )">
+
+        <div class="card good">
+          <span class="year">1945</span>
+          <h3>United Nations and Canada</h3>
+          <p>Click to explore</p>
+        </div>
+
+      </div>
+
+      <!-- BAD 2 -->
+      <div class="timeline-item right"
+      onclick="openPopup(
+      'Japanese Internment Camps',
+      '1942 ~ 1949',
+      'During WWII, over 20,000 Japanese Canadians were forced from their homes. Families were sent to internment camps and their property was seized.',
+      'This event demonstrated racial discrimination and a major violation of civil rights in Canada.',
+      'images/JapaneseInternmentCamp.jpg',
+      'BAD'
+      )">
+
+        <div class="card bad">
+          <span class="year">1942–1949</span>
+          <h3>Japanese Internment Camps</h3>
+          <p>Click to explore</p>
+        </div>
+
+      </div>
+
+      <!-- GOOD 3 -->
+      <div class="timeline-item left"
+      onclick="openPopup(
+      'Immigration Barrier Destroyed',
+      '1960',
+      'Canada ended immigration restrictions based on nationality, ethnicity, and country of origin.',
+      'This helped Canada become more multicultural and reduced discrimination in immigration policy.',
+      'images/ImmigrationBarrierDestroyed.jpg',
+      'GOOD'
+      )">
+
+        <div class="card good">
+          <span class="year">1960</span>
+          <h3>Immigration Barrier Destroyed</h3>
+          <p>Click to explore</p>
+        </div>
+
+      </div>
+
+      <!-- BAD 3 -->
+      <div class="timeline-item right"
+      onclick="openPopup(
+      'Canada’s Early Immigration Policy',
+      'Early History',
+      'Immigration laws favored white Europeans while many other groups faced restrictions or bans.',
+      'These policies reflected racial discrimination and unequal treatment under Canadian law.',
+      'images/ImmigrationPolicies.jpg',
+      'BAD'
+      )">
+
+        <div class="card bad">
+          <span class="year">Early History</span>
+          <h3>Canada's Early Immigration Policy</h3>
+          <p>Click to explore</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- POPUP -->
+  <div id="popup" class="popup hidden">
+
+    <div class="popup-box">
+
+      <!-- HEADER -->
+      <div class="popup-top">
+
+        <div>
+          <h2 id="popupTitle"></h2>
+          <span class="popup-sub">Historical Case File</span>
+        </div>
+
+        <button class="close-btn" onclick="closePopup()">✕</button>
+
+      </div>
+
+      <!-- IMAGE -->
+      <div class="popup-image-container">
+        <img id="popupImage" src="" alt="">
+      </div>
+
+      <!-- CONTENT -->
+      <div class="popup-content">
+
+        <!-- DATE -->
+        <div class="popup-section">
+          <h4>Date</h4>
+          <p id="popupDate"></p>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="popup-section">
+          <h4>Summary</h4>
+          <p id="popupText"></p>
+        </div>
+
+        <!-- WHY IMPORTANT -->
+        <div class="popup-section">
+          <h4>Why It Matters</h4>
+          <p id="popupImportance"></p>
+        </div>
+
+      </div>
+
+      <!-- TAG -->
+      <div class="popup-tag">
+        <span id="popupTag"></span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SOURCES -->
+
+  <section id="sources" class="sources">
+
+    <h2>Sources</h2>
+
+    <ul>
+      <li>Canadian Museum for Human Rights</li>
+      <li>The Canadian Encyclopedia</li>
+      <li>Government of Canada Archives</li>
+      <li>Library and Archives Canada</li>
+      <li>United Nations</li>
+    </ul>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+
+      <p>
+        Social Studies Project — Human Rights in Canadian History
+      </p>
+
+      <div class="footer-names">
+        <span>Created by: Seungyun Lim</span>
+        <span>&</span>
+        <span>Gabriel Stefani</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    function swipeToSection(e, id) {
+      e.preventDefault();
+
+      const el = document.getElementById(id);
+
+      document.body.classList.add('swipe');
+
+      setTimeout(() => {
+        el.scrollIntoView({
+          behavior: 'smooth'
+        });
+      }, 120);
+
+      setTimeout(() => {
+        document.body.classList.remove('swipe');
+      }, 500);
+    }
+
+    function toggleMode() {
+      document.body.classList.toggle('museum');
+    }
+
+    const popup = document.getElementById('popup');
+
+    const popupTitle = document.getElementById('popupTitle');
+    const popupDate = document.getElementById('popupDate');
+    const popupText = document.getElementById('popupText');
+    const popupImportance = document.getElementById('popupImportance');
+    const popupImage = document.getElementById('popupImage');
+    const popupTag = document.getElementById('popupTag');
+
+    function openPopup(title, date, text, importance, image, type) {
+
+      popupTitle.textContent = title;
+      popupDate.textContent = date;
+      popupText.textContent = text;
+      popupImportance.textContent = importance;
+
+      popupImage.src = image;
+
+      popupTag.textContent =
+        type === 'GOOD'
+        ? 'ADVANCEMENTS'
+        : 'ABUSES';
+
+      popupTag.className = type.toLowerCase();
+
+      popup.classList.remove('hidden');
+
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePopup() {
+      popup.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    window.addEventListener('click', (e) => {
+      if (e.target === popup) {
+        closePopup();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePopup();
+      }
+    });
+
+    // TIMELINE REVEAL
+
+    const items = document.querySelectorAll('.timeline-item');
+
+    const observer = new IntersectionObserver((entries) => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+
+      });
+
+    }, {
+      threshold: 0.2
+    });
+
+    items.forEach(i => observer.observe(i));
+
+  </script>
+
+</body>
+</html>
